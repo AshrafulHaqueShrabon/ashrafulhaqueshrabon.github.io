@@ -1,0 +1,64 @@
+# -----------------------------------------------------------------------------
+#  Keeps the Problem Solving section up to date: you don't need to touch this.
+#
+#  Runs:  - every day
+#         - whenever you change content/3-problem-solving.md
+#         - when you click "Run workflow" (GitHub > Actions > Update problem-solving stats)
+#  It only saves a new commit when your numbers actually changed.
+# -----------------------------------------------------------------------------
+name: Update problem-solving stats
+
+on:
+  schedule:
+    - cron: '17 1 * * *' # every day at 01:17 UTC
+  push:
+    branches: [main]
+    paths:
+      - content/3-problem-solving.md
+      - scripts/fetch-cp-stats.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write # to save content/cp-stats.json
+  pages: write # to ask GitHub Pages to publish the new numbers
+
+concurrency:
+  group: cp-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Fetch the latest numbers from each judge
+        run: node scripts/fetch-cp-stats.mjs
+
+      - name: Save them (only if something changed)
+        id: save
+        run: |
+          if git diff --quiet -- content/cp-stats.json; then
+            echo "Nothing changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/cp-stats.json
+          git commit -m "Update problem-solving stats"
+          git pull --rebase --autostash
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub Pages to publish the update
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent && echo "Pages build requested."

@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+#  Checks your content files for mistakes every time you change them.
+#  If something is wrong (a missing image, a date it can't read...) this run
+#  turns red and GitHub emails you; the message says exactly what to fix.
+#  Your live site keeps working either way.
+# -----------------------------------------------------------------------------
+name: Check content
+
+on:
+  push:
+    paths:
+      - content/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check content
+        run: node scripts/check-content.mjs

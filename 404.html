@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { color-scheme: light dark; --bg: #fafafa; --text: #0a0a0a; --muted: #737373; --accent: #171717; --on-accent: #fafafa; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0a0a0a; --text: #fafafa; --muted: #a3a3a3; --accent: #fafafa; --on-accent: #171717; } }
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg); color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; text-align: center; }
+    h1 { margin: 0; font-size: clamp(64px, 14vw, 120px); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--accent); }
+    p { margin: 14px 0 28px; color: var(--muted); font-size: 17px; }
+    a { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <p>This page doesn't exist, but the portfolio does.</p>
+    <a id="home" href="/">Take me home</a>
+  </main>
+  <script>
+    // On username.github.io/portfolio/... the home page is /portfolio/
+    var parts = location.pathname.split('/').filter(Boolean);
+    if (/\.github\.io$/.test(location.hostname) && parts.length) document.getElementById('home').href = '/' + parts[0] + '/';
+  </script>
+</body>
+</html>

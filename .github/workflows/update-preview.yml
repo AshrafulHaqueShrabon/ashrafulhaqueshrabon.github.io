@@ -1,0 +1,72 @@
+# -----------------------------------------------------------------------------
+#  Keeps your link previews and your map right: you don't need to touch this.
+#
+#  When you change content/0-site.md, content/1-about.md or a picture, it:
+#  - copies your name, description and photo into the top of index.html, so LinkedIn,
+#    WhatsApp, Messenger, Discord and Google show them when someone shares your link;
+#  - opens your map's Google Maps link and looks up the city, the country and the time zone
+#    (content/map.json).
+#  It only saves a new commit when something actually changed.
+# -----------------------------------------------------------------------------
+name: Update link preview and map
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/0-site.md
+      - content/1-about.md
+      - content/images/**
+      - scripts/update-preview.mjs
+      - scripts/update-map.mjs
+      - assets/js/core/geo.js
+  workflow_dispatch:
+
+permissions:
+  contents: write # to save index.html and content/map.json
+  pages: write # to ask GitHub Pages to publish it
+
+concurrency:
+  group: update-preview
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Copy your details into index.html
+        run: node scripts/update-preview.mjs
+
+      - name: Look up the city, country and time zone for your map
+        run: node scripts/update-map.mjs
+
+      - name: Save it (only if something changed)
+        id: save
+        run: |
+          if [ -z "$(git status --porcelain -- index.html content/map.json)" ]; then
+            echo "Nothing changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if [ -f content/map.json ]; then git add content/map.json; fi # no Map line, no map.json
+          git commit -m "Update link preview and map"
+          git pull --rebase --autostash
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub Pages to publish the update
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent && echo "Pages build requested."

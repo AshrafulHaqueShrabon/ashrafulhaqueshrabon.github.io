@@ -1,0 +1,9 @@
+# Operating-system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tools (nothing here needs installing, but just in case)
+node_modules/
+.vscode/
+*.log

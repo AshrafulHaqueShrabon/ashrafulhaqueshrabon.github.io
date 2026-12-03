@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Link previews (Google, LinkedIn, WhatsApp...). The lines between preview:start and
+       preview:end are copied from content/0-site.md and content/1-about.md by
+       scripts/update-preview.mjs, which a GitHub robot runs after every change. Don't edit them here:
+       change the content files instead. Everything else on the page also comes from content/. -->
+  <!-- preview:start -->
+  <title>Your Name</title>
+  <meta name="description" content="Write a few sentences about yourself here: what you study or work on, what you care about, and what you are doing now.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your Name">
+  <meta property="og:description" content="Write a few sentences about yourself here: what you study or work on, what you care about, and what you are doing now.">
+  <meta name="twitter:card" content="summary">
+  <!-- preview:end -->
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Runs before the first paint:
+       - picks light/dark so the page never flashes,
+       - makes a refresh always start at the top (the About section),
+       - decides whether to play the black-hole intro: only when the portfolio is opened in a
+         new tab (not on a refresh, not for a link to a #section, not with reduced motion). -->
+  <script>
+    (function () {
+      var INTRO = true; // false turns the black-hole intro off
+      var root = document.documentElement;
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', t);
+
+      try {
+        var entry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+        var type = entry ? entry.type : ['navigate', 'reload', 'back_forward'][performance.navigation ? performance.navigation.type : 0];
+        var reload = type === 'reload';
+        if ('scrollRestoration' in history) history.scrollRestoration = reload ? 'manual' : 'auto';
+        if (reload) root.setAttribute('data-start-top', '');
+        if (reload && location.hash) history.replaceState(null, '', location.pathname + location.search);
+
+        if (INTRO && type === 'navigate' && !location.hash && document.visibilityState !== 'hidden' &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('introSeen')) {
+          sessionStorage.setItem('introSeen', '1');
+          root.classList.add('intro-on');
+          // no scrolling while the black hole is on screen
+          var hold = function (e) {
+            if (!root.classList.contains('intro-on')) return;
+            if (e.type !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(e.key)) e.preventDefault();
+          };
+          addEventListener('wheel', hold, { passive: false });
+          addEventListener('touchmove', hold, { passive: false });
+          addEventListener('keydown', hold);
+          // never let it get stuck, even if the scripts fail to load
+          setTimeout(function () { root.classList.remove('intro-on', 'intro-reveal'); }, 4000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <!-- Black-hole intro: the portfolio emerges from it the first time it's opened in a tab.
+       Styles in style.css ("Black-hole intro"), timing in assets/js/ui/intro.js. -->
+  <div class="intro" aria-hidden="true" data-intro>
+    <div class="intro-stars"></div>
+    <div class="intro-hole">
+      <div class="intro-glow"></div>
+      <div class="intro-disk intro-disk-back"><i></i></div>
+      <div class="intro-lens"></div>
+      <div class="intro-horizon"></div>
+      <div class="intro-disk intro-disk-front"><i></i></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Background particles, drawn by assets/js/ui/particles.js (hidden on phones) -->
+  <canvas class="particles" aria-hidden="true" data-particles></canvas>
+
+  <!-- Soft colour glow at the very top of the page -->
+  <div class="top-glow" aria-hidden="true"><div class="top-glow-beams"></div></div>
+
+  <!-- Section bar: stays at the top of the screen while you scroll -->
+  <header class="site-header" data-header>
+    <nav class="nav" aria-label="Sections">
+      <ul class="nav-list" data-nav-list>
+        <li><a class="nav-link" href="#about" data-nav="about"><span class="nav-icon" data-icon="phUser"></span><span class="roll"><span>About</span></span></a></li>
+        <li><a class="nav-link" href="#skills" data-nav="skills"><span class="nav-icon" data-icon="phCode"></span><span class="roll"><span>Skills</span></span></a></li>
+        <li><a class="nav-link" href="#problem-solving" data-nav="problem-solving"><span class="nav-icon" data-icon="phPuzzlePiece"></span><span class="roll"><span>Problem Solving</span></span></a></li>
+        <li><a class="nav-link" href="#projects" data-nav="projects"><span class="nav-icon" data-icon="phFolderOpen"></span><span class="roll"><span>Projects</span></span></a></li>
+        <li><a class="nav-link" href="#experience" data-nav="experience"><span class="nav-icon" data-icon="phBriefcase"></span><span class="roll"><span>Experience</span></span></a></li>
+        <li><a class="nav-link" href="#contact" data-nav="contact"><span class="nav-icon" data-icon="phPaperPlaneTilt"></span><span class="roll"><span>Contact</span></span></a></li>
+      </ul>
+      <span class="nav-indicator" aria-hidden="true" data-nav-indicator></span>
+    </nav>
+  </header>
+
+  <!-- Light / dark toggle: top right, stays at the top of the page when you scroll -->
+  <div class="theme-corner">
+    <div class="container">
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode" data-theme-switch>
+        <span class="tt tt-sun" data-icon="sun"></span>
+        <span class="tt tt-moon" data-icon="moon"></span>
+      </button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- About section: content/1-about.md -->
+    <section class="section hero" id="about" aria-label="About">
+      <div class="container narrow about" data-slot="about">
+        <div class="skeleton skeleton-avatar"></div>
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line short"></div>
+      </div>
+    </section>
+
+    <!-- Skills section: content/2-skills.md -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="skills-title" data-bind="skills-title">Skills</h2>
+          <div class="section-sub" data-bind="skills-sub"></div>
+        </header>
+        <div data-slot="skills"><div class="skeleton skeleton-block"></div></div>
+      </div>
+    </section>
+
+    <!-- Problem Solving section: content/3-problem-solving.md -->
+    <section class="section" id="problem-solving" aria-labelledby="ps-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="ps-title" data-bind="ps-title">Problem Solving</h2>
+          <div class="section-sub" data-bind="ps-sub"></div>
+        </header>
+        <div data-slot="problem-solving"><div class="skeleton skeleton-block"></div></div>
+      </div>
+    </section>
+
+    <!-- Projects section: content/4-projects.md -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <div class="section-head-row">
+            <h2 class="section-title" id="projects-title" data-bind="projects-title">Projects</h2>
+            <!-- "view more" on the right: the link is "View more:" in content/4-projects.md -->
+            <a class="view-more" data-view-more hidden><span>view more</span><span data-icon="arrowRight" aria-hidden="true"></span></a>
+          </div>
+          <div class="section-sub" data-bind="projects-sub"></div>
+        </header>
+        <div data-slot="projects"><div class="skeleton skeleton-block"></div></div>
+      </div>
+    </section>
+
+    <!-- Experience section: content/5-experience.md -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container narrow">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="experience-title" data-bind="experience-title">Experience</h2>
+          <div class="section-sub" data-bind="experience-sub"></div>
+        </header>
+        <div data-slot="experience"><div class="skeleton skeleton-block"></div></div>
+      </div>
+    </section>
+
+    <!-- Contact section: content/6-contact.md -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container narrow" data-slot="contact">
+        <h2 class="section-title" id="contact-title">Contact</h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-start">
+        <p>© <span data-bind="year"></span> <span data-bind="name"></span></p>
+      </div>
+      <div class="footer-end">
+        <p class="last-updated" data-last-updated hidden></p>
+        <a class="back-to-top" href="#about"><span data-icon="arrowUp"></span> Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- "View all stats" pop-up for the Problem Solving section -->
+  <dialog class="stats-dialog" data-stats-dialog aria-labelledby="stats-dialog-title"></dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <noscript>
+    <div class="noscript">This portfolio needs JavaScript to load its content. Please enable it and refresh.</div>
+  </noscript>
+</body>
+</html>
