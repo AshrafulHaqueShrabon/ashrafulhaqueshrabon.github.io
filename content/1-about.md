@@ -44,14 +44,14 @@
   How to upload, step by step: README.md in this folder, chapter 5.
 -->
 
-Name: Your Name
-Greeting: Hi, I'm Your Name
+Name: Ashraful Haque Shrabon
+Greeting: Hi, I'm Shrabon
 Photo: profile.jpg
 CV: cv.pdf
-Map:
+Map: https://maps.app.goo.gl/vg52GiP3WzmC9enT6
 Place:
 Map zoom:
 
 ---
 
-Write a few sentences about yourself here: what you study or work on, what you care about, and what you are doing now. *Italic* and [links](https://example.com) work.
+I'm an undergrad Computer Science & Engineering student at BRAC University, focused on research in machine learning and artificial intelligence. Outside research, I practise competitive programming and enjoy building small projects. Coding and problem solving since *2016*. I am also known, and go by the aliases *InternetShogun*, or simply *Shogun*.

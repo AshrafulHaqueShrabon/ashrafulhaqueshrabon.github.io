@@ -22,29 +22,29 @@
 # Problem Solving
 
 ## Codeforces
-Handle:
+Handle: InternetShogun
 
 ## CodeChef
-Handle:
+Handle: InternetShogun
 
 ## AtCoder
-Handle:
+Handle: InternetShogun
 
 ## LeetCode
-Handle:
+Handle: InternetShogun
 
 ## HackerRank
-Handle:
+Handle: InternetShogun
 
 ## Beecrowd
 <!-- Handle is the number at the end of your profile link. For judge.beecrowd.com/en/profile/123456 it is 123456. -->
-Handle:
-Solved:
+Handle: 268689
+Solved: 113
 
 ## CSES
 <!-- Handle is the number at the end of your profile link. For cses.fi/user/123456 it is 123456. -->
-Handle:
-Solved:
+Handle: 450345
+Solved: 0
 
 ## VJudge
-Handle:
+Handle: InternetShogun

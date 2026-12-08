@@ -20,4 +20,4 @@
 
 Title:
 Description:
-Icon:
+Icon: icon.png

@@ -17,16 +17,33 @@
 # Skills
 
 ## Languages
-- Python
-- JavaScript
+- C
 - C++
+- Python
+- Java
+- SQL
+- HTML
+- CSS
+- JavaScript
 
 ## Tools & Platforms
 - Git
 - GitHub
 - VS Code
+- Blender
+- Claude Code
+- Codex
+- Gemini CLI
 - Linux
+- MySQL
+- Docker
+- Vercel
+- Jupyter Notebook
+- Figma
+- Duolingo
 
 ## Fields & Interests
 - Machine Learning
-- Web Development
+- Artificial Intelligence
+- Competitive Programming
+- Robotics

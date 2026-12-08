@@ -33,9 +33,9 @@
 # Contact
 I'm always happy to connect. Whether you have a project to discuss, an opportunity to share, or just want to exchange ideas, get in touch.
 
-Email: you@example.com
-LinkedIn: https://www.linkedin.com/
-GitHub: https://github.com/
+Email: cse.shrabon@gmail.com
+LinkedIn: https://www.linkedin.com/in/ashrafulhaqueshrabon
+GitHub: https://github.com/AshrafulHaqueShrabon
 
 ## Business card
 PDF: business-card.pdf
